@@ -37,6 +37,10 @@ jobs:
       - name: Build application
         run: gradle --no-daemon bootJar
       - name: Start app and obtain participant codes
+        env:
+          DB_URL: jdbc:postgresql://localhost:5432/nto_individual
+          DB_USER: nto
+          DB_PASSWORD: nto
         shell: bash
         run: |
           set -euo pipefail
