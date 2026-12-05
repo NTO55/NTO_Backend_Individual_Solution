@@ -11,6 +11,10 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      DB_URL: jdbc:postgresql://localhost:5432/nto_individual
+      DB_USER: nto
+      DB_PASSWORD: nto
     services:
       postgres:
         image: postgres:17.10
@@ -35,7 +39,7 @@ jobs:
         with:
           gradle-version: '8.14.4'
       - name: Build application
-        run: gradle --no-daemon bootJar
+        run: gradle --no-daemon test bootJar
       - name: Start app and obtain participant codes
         env:
           DB_URL: jdbc:postgresql://localhost:5432/nto_individual
